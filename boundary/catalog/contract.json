@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "policy": "strict",
+  "name": "Catalog loader",
+  "improvement": {
+    "probe": "listing.reads",
+    "label": "Listing reads",
+    "direction": "decrease",
+    "min_delta": 1
+  },
+  "invariants": [
+    {"probe": "listing.ids", "label": "IDs in display order", "type": "array"},
+    {"probe": "detail.lookup", "label": "Item detail and missing item", "type": "object"},
+    {"probe": "smoke.single", "label": "Single-record smoke test", "type": "boolean"}
+  ]
+}

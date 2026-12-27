@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "change-boundary-receipt"
+version = "0.1.0"
+description = "Offline evidence for a measurable code improvement and its protected outcomes"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+boundary = "boundary.__main__:main"
+
+[tool.setuptools]
+packages = ["boundary", "boundary.catalog"]
+
+[tool.setuptools.package-data]
+boundary = ["*.css", "*.html"]
+"boundary.catalog" = ["*.json"]

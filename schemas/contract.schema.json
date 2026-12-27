@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Boundary contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "policy": {
+      "const": "strict"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 88,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "improvement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "probe": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 88,
+          "pattern": "^\\S(?:.*\\S)?$"
+        },
+        "direction": {
+          "enum": [
+            "decrease",
+            "increase"
+          ]
+        },
+        "min_delta": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "probe",
+        "label",
+        "direction",
+        "min_delta"
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "probe": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 88,
+            "pattern": "^\\S(?:.*\\S)?$"
+          },
+          "type": {
+            "enum": [
+              "integer",
+              "array",
+              "object",
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "probe",
+          "label",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "policy",
+    "name",
+    "improvement",
+    "invariants"
+  ]
+}

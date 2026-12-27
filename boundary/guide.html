@@ -1,0 +1,39 @@
+<section class="guide">
+  <div class="kicker">Under the hood</div>
+  <h2>Where the numbers come from</h2>
+  <div class="steps">
+    <div><small>01 / Declare</small><h3>Write the contract</h3>
+      <p>Set the minimum gain before trying a fix. Name the outcomes a reviewer cares about.
+      Here they include exact ID order, a detail lookup for P08, a missing P99, and a one-item smoke test.</p></div>
+    <div><small>02 / Observe</small><h3>Measure the same call</h3>
+      <p>A synthetic store serves two pages of three. A single observer counts listing calls and records
+      their IDs. Detail and smoke checks use fresh stores. Each side runs twice on the same inputs.</p></div>
+    <div><small>03 / Decide</small><h3>Check every promise</h3>
+      <p>The evaluator checks the suite and fixture fingerprints, then compares typed results.
+      A missed target, changed output, missing probe or unstable replay blocks the gate.
+      Only all passes earn exit zero.</p></div>
+  </div>
+  <div class="try">
+    <h3>Reproduce it offline</h3>
+    <p>From the repository root with Python 3.10 or newer. The second command deliberately exits 1.
+    Each new directory includes a receipt.html and four JSON files.</p>
+    <pre>python3 -m boundary demo good --out out/bulk
+python3 -m boundary demo bad --out out/skip</pre>
+    <p>For your project, export two runs per side from a trusted harness, then use
+    <code>python3 -m boundary check contract.json base.json candidate.json</code>.</p>
+  </div>
+  <h3>What a pass leaves open</h3>
+  <p>These are measured calls to an in-memory store. Fewer reads do not establish lower latency.
+  An unbounded query could use more memory in production. A shared bug can pass on both sides.
+  The receipt cannot authenticate supplied files or cover inputs you never tested.
+  No commits are claimed for the bundled modules.</p>
+  <details class="raw"><summary>Related work</summary>
+    <p><a href="https://github.com/lovettsendit/breakcheck">Breakcheck</a> replays preservation claims.
+    <a href="https://github.com/kirilkirkov/counterpatch">CounterPatch</a> searches for differential counterexamples.
+    <a href="https://pypi.org/project/difftrial/">DiffTrial</a> checks a specified red-to-green transition.
+    <a href="https://github.com/github/spec-kit">Spec Kit</a> structures development around specifications.
+    <a href="https://approvaltests.com/">ApprovalTests</a> compares results with approved snapshots.</p>
+    <p>This small project pairs an explicit quantitative goal with a separate verdict for each
+    protected outcome. An absent probe stays visible as UNVERIFIED.</p>
+  </details>
+</section>
